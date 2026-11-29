@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where can a shopper base grow by adopting new categories and brands? – Madhvi Singh</title>
+<meta name="description" content="Independent analytics project: new-to-category and new-to-brand adoption, censoring-adjusted repeat behaviour, basket analysis, and experiment power planning on one year of real grocery transactions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main"><a class="mark" href="../index.html">Madhvi Singh</a><a href="../index.html#work">← All work</a></nav>
+
+  <header class="case">
+    <p class="kicker">Growth experimentation · Category and brand adoption</p>
+    <h1>Where can a shopper base grow by adopting new categories and brands?</h1>
+    <p class="lede">I measured category and brand adoption on one year of real grocery transactions, checked whether new buyers come back, found which products go together, and then worked out which experiments the data could actually power. Two of three could not be.</p>
+    <p class="meta"><span>Independent project, 2026</span><span>Public dataset (CC0)</span><span>No experiment was run</span></p>
+    <div class="verdict">
+      <h2>What the data says</h2>
+      <p>Most households already buy the core categories: the median category reaches <strong>24.81%</strong> of households and only <strong>7 of 300</strong> reach 80%. Growth is a question of which minority categories to open, and which brands can win a first purchase and keep it. By 90 days, <strong>36.15%</strong> of new category buyers have bought again, against <strong>23.72%</strong> of new brand buyers.</p>
+      <p>Of three experiments I designed, only <strong>one (cross-sell recommendations) can be powered from this panel</strong>. The other two need far more households than exist here. Saying so plainly beats running an underpowered test and calling the result a finding.</p>
+    </div>
+  </header>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">1. The business problem</h2>
+    <p>A growth team asks three questions before spending on a new-to-category or new-to-brand push. Where is the headroom? When a household tries something new, does it come back? And which of the ideas can be tested, given the traffic available? Looking at total sales answers none of them.</p>
+    <div class="callout"><strong>Decision question.</strong> Which categories and brands offer real room to grow, how sticky is a first purchase, and which growth experiments are worth running?</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">2. The dataset</h2>
+    <p>The Complete Journey, from 84.51°: one year of whole-store transactions (January 2017 to January 2018) from 2,469 US households, with coupon, campaign and promotion records. It is real data, released under CC0, and it is not copied into the repository. A script downloads it and records a SHA-256 checksum for every table.</p>
+    <div class="note"><strong>Fit with the use case.</strong> These are households, not retailers. The methods transfer to a retailer base. The numbers describe this grocer's shoppers only. I originally planned a different dataset, but its host was unreachable from my build environment, so I used this one and say so in the repository.</div>
+    <div class="scroll"><table>
+      <caption>After cleaning</caption>
+      <thead><tr><th>Measure</th><th class="n">Value</th></tr></thead>
+      <tbody>
+        <tr><td>Transaction lines analysed</td><td class="n">1,445,025</td></tr>
+        <tr><td>Households</td><td class="n">2,467</td></tr>
+        <tr><td>Baskets</td><td class="n">141,243</td></tr>
+        <tr><td>Categories</td><td class="n">300</td></tr>
+        <tr><td>Rows / spend removed (fuel, till adjustments, gift cards)</td><td class="n">1.33% / 8.99%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted">Fuel is recorded in fractional volumes, with quantities up to 89,638, so it is excluded. The spend removed (about 9%) is much larger than the row share (1.3%), and both are reported.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">3. Methodology: three decisions that change the answer</h2>
+    <h3>A washout window</h3>
+    <p>Weeks 1 to 13 are used only to see what a household already buys. Adoption is measured in weeks 14 to 53, among households active in both windows that did not buy the category in the look-back. Without this, every household's first purchase in the file would count as a "first purchase", when most are routine repeats that happen to be the first one visible.</p>
+    <h3>Brand is a proxy, with a guard</h3>
+    <p>The dataset's brand column only says National or Private. I used manufacturer code within category as the brand proxy. In 60 of 300 categories one manufacturer holds more than 70% of lines, and there "adopting the brand" is the same event as adopting the category, which produced brand adoption rates of 100%. A concentration gate flags those. In total 207 of 300 categories pass every gate for brand analysis.</p>
+    <h3>Right-censoring is corrected, not ignored</h3>
+    <p>The file ends on 1 January 2018, so a household that first buys in week 50 has two weeks to repeat. Counting it as a non-repeater biases repeat rates downwards. I report a <strong>restricted rate</strong> (only households observed for the full 90 days, with the repeat on a later day) and a <strong>Kaplan-Meier curve</strong> that uses every household. The naive rate understates 90-day repeat by a median 3.5 percentage points.</p>
+    <p class="small muted">During the build, I found that my first version of the headline repeat metrics ignored this window and counted same-day second baskets as repeats. I replaced them with the restricted rate and added tests, including one with a hand-computed answer.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">4. Analytical approach</h2>
+    <ul>
+      <li><strong>Denominators are named.</strong> Category penetration divides by all households. Brand penetration divides by category buyers. Adoption divides by eligible households. Repeat divides by adopters with a full window. Each function states which one it uses.</li>
+      <li><strong>Repertoire behaviour.</strong> Categories are labelled switching (multi-brand buyers with low loyalty), habit (spend concentrates on one brand) or mixed.</li>
+      <li><strong>Market basket analysis.</strong> Support, confidence and lift for category pairs, computed in both directions, because direction decides which way a recommendation should point.</li>
+      <li><strong>Campaign check.</strong> Before reading any campaign effect, compare targeted and untargeted households on a period before the campaigns ran, using standardised differences.</li>
+      <li><strong>Experiment planning.</strong> Sample size and minimum detectable effect from measured baselines, using two-proportion and Welch t-test formulas, checked against a textbook case.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">5. Findings</h2>
+    <div class="scroll"><table>
+      <caption>Measured from the dataset</caption>
+      <thead><tr><th>Finding</th><th class="n">Figure</th></tr></thead>
+      <tbody>
+        <tr><td>Median category penetration</td><td class="n">24.81%</td></tr>
+        <tr><td>Median category adoption rate (new buyers among eligible households)</td><td class="n">18.24%</td></tr>
+        <tr><td>Median brand adoption rate</td><td class="n">9.59%</td></tr>
+        <tr><td>Repeat by 90 days, categories (Kaplan-Meier)</td><td class="n">36.15%</td></tr>
+        <tr><td>Repeat by 90 days, brands (Kaplan-Meier)</td><td class="n">23.72%</td></tr>
+        <tr><td>Median 90-day brand repeat (restricted rate)</td><td class="n">18.48%</td></tr>
+        <tr><td>Switching / habit categories (of 207 profiled)</td><td class="n">20 / 95</td></tr>
+        <tr><td>Strongest pair: pasta sauce and dry pasta (lift)</td><td class="n">9.87</td></tr>
+        <tr><td>Hot dogs → buns confidence, against buns → hot dogs</td><td class="n">69.6% vs 13.0%</td></tr>
+        <tr><td>Campaign pre-period metrics balanced</td><td class="n">0 of 4</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Switching is rare.</strong> Only 20 categories show real brand switching. In the 95 habit categories, trial incentives mostly buy margin, not loyalty.</p>
+    <p><strong>Direction matters.</strong> 70% of hot-dog baskets contain buns, but only 13% of bun baskets contain hot dogs, so the recommendation points from hot dogs to buns, not the reverse.</p>
+    <p><strong>Campaign and coupon effects cannot be claimed.</strong> Campaign-targeted households spend about four times more (mean $1,802 against $453), but they already differed on every pre-period metric before the campaigns ran. The gap measures who was chosen, not what the campaign did. Coupon-assisted first purchases repeat slightly less (21.6% against 24.5% at 90 days), but that group is self-selected.</p>
+    <div class="scroll"><table>
+      <caption>Which experiments this panel can power (15% relative lift, 80% power)</caption>
+      <thead><tr><th>Design</th><th class="n">Baseline</th><th class="n">Needed per arm</th><th class="n">Eligible households</th><th>Feasible?</th></tr></thead>
+      <tbody>
+        <tr><td>A. Category discovery via placement</td><td class="n">8.0%</td><td class="n">8,559</td><td class="n">2,111</td><td>No</td></tr>
+        <tr><td>B. Brand trial via incentive</td><td class="n">1.7%</td><td class="n">42,191</td><td class="n">1,892</td><td>No</td></tr>
+        <tr><td>C. Complementary recommendations</td><td class="n">63.2%</td><td class="n">378</td><td class="n">873</td><td>Yes</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">6. Recommendations</h2>
+    <p class="small muted">Hypotheses to test. Nothing here has been run.</p>
+    <ol>
+      <li><strong>Test category discovery where headroom is largest.</strong> Infant formula, diapers and disposables, prepaid wireless, baby foods and imported wine rank highest on untried households times spend per adopter times repeat. This is a prioritisation score that assumes a non-adopter would behave like an observed adopter, which is exactly what an experiment would test. In this panel it cannot be powered, so it needs live traffic.</li>
+      <li><strong>Aim brand-trial incentives at the 20 switching categories.</strong> Judge any offer on repeat at full price, not on trial volume. A first purchase that does not repeat is a discount.</li>
+      <li><strong>Run the cross-sell test first.</strong> Pasta sauce to pasta is the cleanest case: a plausible shared meal, high lift, and enough baskets to measure. It is the one design this data can power.</li>
+      <li><strong>Use a randomised holdout for any campaign or coupon claim.</strong> Nothing short of that can separate effect from selection.</li>
+    </ol>
+    <p>Guardrails for each test: total basket value, and for brand incentives, repeat at full price within 60 days.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">7. Measured, chosen, simulated</h2>
+    <div class="grid2">
+      <div class="card"><h4>Measured</h4><p>Every figure in the findings table, computed by the pipeline from the transaction data.</p></div>
+      <div class="card"><h4>Chosen, not measured</h4><p>Window lengths, the concentration threshold, basket-rule floors and the 15% lift assumption. These are design choices, listed in the repository.</p></div>
+      <div class="card"><h4>Simulated</h4><p>A funnel from product discovery to purchase. Only the purchase stage is anchored to real data. Every other stage and every conversion rate is a chosen input. It sits on its own dashboard page behind a warning, with a separate file prefix in the code.</p></div>
+      <div class="card"><h4>Not claimed</h4><p>No A/B test result, no causal campaign effect, no forecast. Opportunity scores rank ideas. They do not predict revenue.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">8. Limits of this analysis</h2>
+    <ul>
+      <li>Households, not retailers, in the US, over one year.</li>
+      <li>Purchases before 2017 are unobserved, so "first observed" is not "first ever", and adoption rates are upper bounds.</li>
+      <li>Brand is an anonymised manufacturer code. One manufacturer may own several brands.</li>
+      <li>The 90-day repeat rates for individual categories rest on small numbers (74 to 132 adopters for the top five), so they rank ideas rather than measure them.</li>
+      <li>There is no browsing data, so the funnel is simulated and labelled as such.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">9. Technical implementation</h2>
+    <div class="grid2">
+      <div class="card"><h4>Data model</h4><p>DuckDB with views for lines, baskets, household-category and household-brand grains, and ten SQL queries using CTEs and window functions.</p></div>
+      <div class="card"><h4>Pipeline</h4><p>Python and pandas. One command rebuilds every output, and the experiment calculator is reusable for a real readout.</p></div>
+      <div class="card"><h4>Dashboard</h4><p>Six Streamlit pages: category overview, brand penetration, first purchase and repeat, basket, experiment planner, and the labelled synthetic funnel.</p></div>
+      <div class="card"><h4>Testing</h4><p>86 tests, including hand-built panels with known answers, an independent recomputation in plain pandas, and checks that figures quoted in the documentation match pipeline output.</p></div>
+    </div>
+    <p style="margin-top:18px"><a href="https://github.com/madhvisingh265/category-brand-growth-experimentation">Code, SQL, tests and documentation on GitHub</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">Source</h2>
+    <ul class="small">
+      <li>84.51° (2017). <em>The Complete Journey</em>. Accessed via the completejourney data package (Boehmke, B. and Mortimer, S.). CC0 1.0 Universal.</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><p><a href="../index.html#work">← Back to all work</a> · <a href="mailto:madhvisingh265@gmail.com">madhvisingh265@gmail.com</a></p></div></footer>
+</body>
+</html>

@@ -213,6 +213,34 @@
 
     <article class="proj">
       <div>
+        <p class="name">Category &amp; brand growth lab · Independent project</p>
+        <p class="q">Where can a shopper base grow by adopting new categories and brands, and which growth experiments could the data actually test?</p>
+        <p class="stack">Python, DuckDB SQL, Kaplan-Meier, basket analysis, experiment power, Streamlit</p>
+      </div>
+      <dl>
+        <dt>Built</dt><dd>A measurement pipeline on 1.4 million real grocery lines from 2,469 households: new-to-category and new-to-brand adoption with a washout window, repeat rates corrected for right-censoring, basket association by direction, and three experiment designs sized on measured baselines. 86 tests.</dd>
+        <dt>Result</dt><dd class="result">Median category penetration is 24.8%. By 90 days, 36.2% of new category buyers return against 23.7% of new brand buyers. Only 1 of 3 experiment designs can be powered from this panel, and campaign effects cannot be claimed because targeted households already differed beforehand.</dd>
+        <dt>So what</dt><dd>Test cross-sell recommendations first, aim brand incentives at the 20 categories where switching happens, and use a randomised holdout for any campaign claim. No experiment was run; the simulated funnel is labelled as such.</dd>
+        <dd class="links"><a href="case-studies/category-brand-growth-experimentation.html">Read the case study</a><a href="https://github.com/madhvisingh265/category-brand-growth-experimentation">Code and data method</a></dd>
+      </dl>
+    </article>
+
+    <article class="proj">
+      <div>
+        <p class="name">Retail cohort &amp; replenishment engine · Independent project</p>
+        <p class="q">Where is a retailer's revenue leaking, and which customers are worth the next intervention?</p>
+        <p class="stack">Python, DuckDB SQL, cohort retention, RFM, LMDI decomposition, Streamlit</p>
+      </div>
+      <dl>
+        <dt>Built</dt><dd>An analytics system on 1,067,371 real transaction lines: a cleaning pipeline, a SQL model with ten business queries, cohort retention with correct denominators, RFM segments, replenishment flags against each customer's own cadence, and a zero-residual revenue decomposition. 52 tests.</dd>
+        <dt>Result</dt><dd class="result">The top 10% of customers carry 63.3% of revenue. Falling order frequency cost £221,645 year on year while higher order value added back £146,696. 398 high-value customers have gone quiet, and 668 are overdue against their own cadence.</dd>
+        <dt>So what</dt><dd>Recover and re-time known customers instead of discounting or buying reach. These are untested recommendations, and the dashboard's scenario page is labelled hypothetical.</dd>
+        <dd class="links"><a href="case-studies/retail-cohort-growth-engine.html">Read the case study</a><a href="https://github.com/madhvisingh265/retail-cohort-growth-engine">Code, SQL and tests</a></dd>
+      </dl>
+    </article>
+
+    <article class="proj">
+      <div>
         <p class="name">Fresher job platforms · Product case study</p>
         <p class="q">Companies say they're hiring freshers. Why do freshers give up on job apps?</p>
         <p class="stack">Review mining, journey mapping, RICE prioritisation, PRD</p>

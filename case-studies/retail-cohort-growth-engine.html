@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does a retailer's revenue leak? – Cohort and replenishment analytics – Madhvi Singh</title>
+<meta name="description" content="Independent analytics project: cohort retention, RFM segmentation, replenishment cadence and a revenue decomposition on 1.07 million real retail transaction lines, with a Streamlit dashboard, SQL model and 52 tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main"><a class="mark" href="../index.html">Madhvi Singh</a><a href="../index.html#work">← All work</a></nav>
+
+  <header class="case">
+    <p class="kicker">Growth analytics · Cohorts, segments and replenishment</p>
+    <h1>Where does a retailer's revenue leak, and which customers are worth the next intervention?</h1>
+    <p class="lede">I built an end-to-end analytics system on 1,067,371 real transaction lines from a UK online retailer. It cleans the data, models it in SQL, measures cohort retention, segments customers, flags who is late to reorder against their own history, and splits a revenue change into its causes.</p>
+    <p class="meta"><span>Independent project, 2026</span><span>Public dataset (CC BY 4.0)</span><span>No client or employer involved</span></p>
+    <div class="verdict">
+      <h2>What the data says</h2>
+      <p>Revenue here is a <strong>frequency and concentration</strong> problem, not a price or reach problem. The top 10% of customers carry <strong>63.28%</strong> of net revenue, and <strong>72.35%</strong> of customers already order more than once. Year on year, falling order frequency cost <strong>£221,645</strong> while a higher order value won back only <strong>£146,696</strong>.</p>
+      <p>The clearest recovery target is <strong>398 high-value customers who have gone quiet</strong>, carrying 7.71% of revenue. These are recommendations drawn from measured patterns. None has been tested.</p>
+    </div>
+  </header>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">1. The business problem</h2>
+    <p>A growth team has a fixed budget for the next intervention. The useful questions are specific: which acquisition cohorts hold their customers, which customers have slowed down, who is overdue to reorder, and whether a revenue fall came from fewer customers, fewer orders per customer, or smaller baskets. A broad campaign answers none of these.</p>
+    <p>This project answers them from transaction history alone, and states plainly where the data cannot.</p>
+    <div class="callout"><strong>Decision question.</strong> Where is revenue leaking, and which customers should the next retention or reactivation effort target first?</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">2. The dataset</h2>
+    <p>UCI Online Retail II: 1,067,371 invoice lines from a UK online retailer, December 2009 to December 2011. It is real transaction data, not simulated. It is licensed CC BY 4.0 and is not copied into the repository. A download script fetches it and records a checksum so anyone can confirm they have the same file.</p>
+    <div class="note"><strong>Fit with the use case.</strong> This is a UK giftware retailer, not a B2B quick-commerce platform. Many customers look like wholesalers, but the data does not say so. The methods transfer to a repeat-purchase business. The numbers describe this retailer only.</div>
+    <div class="scroll"><table>
+      <caption>What the file contains after cleaning</caption>
+      <thead><tr><th>Measure</th><th class="n">Value</th></tr></thead>
+      <tbody>
+        <tr><td>Net product revenue</td><td class="n">£18,927,399</td></tr>
+        <tr><td>Customers (with a Customer ID)</td><td class="n">5,852</td></tr>
+        <tr><td>Orders in the customer universe</td><td class="n">36,594</td></tr>
+        <tr><td>Return rate (share of gross)</td><td class="n">3.65%</td></tr>
+        <tr><td>Revenue covered by customers with an ID</td><td class="n">86.89%</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">3. Methodology: cleaning is the analysis</h2>
+    <ul>
+      <li><strong>34,335 exact duplicate rows</strong> were removed first.</li>
+      <li><strong>The file is not all sales.</strong> It also holds shipping, admin adjustments, vouchers and test lines. Each is classified by stock code and kept out of revenue, because counting them inflates revenue and distorts average order value.</li>
+      <li><strong>Negative quantities are two different things.</strong> 19,103 are genuine cancellations. A further 3,393 are inventory write-offs, all at zero price. Dropping every negative quantity, the common shortcut, would contaminate the return rate by 15.08%. Returns are netted and write-offs are excluded.</li>
+      <li><strong>22.76% of rows have no Customer ID.</strong> They count toward product revenue but sit outside every customer metric. That coverage gap is stated wherever a customer figure is quoted.</li>
+    </ul>
+    <p>Net revenue is defined once and used identically by the SQL, the Python and the tests.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">4. Analytical approach</h2>
+    <h3>Cohorts and retention</h3>
+    <p>A cohort is the month of a customer's first observed purchase. Retention in month <em>m</em> is the number of cohort customers active in that month divided by the <strong>full original cohort size</strong>. The denominator never shrinks. Dividing by the previous month's survivors would measure survival and always look better.</p>
+    <p>Two censoring effects are handled rather than hidden. A cohort acquired two months before the file ends has no month-6 value, so that cell is left blank and excluded from averages, not set to zero. And because the file opens in December 2009, the opening cohort includes customers acquired earlier: it shows 35% month-1 retention against 17–25% for later cohorts, so it is excluded from pooled comparisons.</p>
+    <h3>RFM segments</h3>
+    <p>Eight rule-based segments from recency, frequency and monetary quintiles, each with a stated meaning and a recommended action. I also ran K-Means and <strong>rejected it as the working segmentation</strong>. It scored higher on silhouette (0.4379 against 0.1041 for the rules), but that metric rewards geometric tidiness. The clusters split almost entirely on spend and did not isolate the high-value, gone-quiet group that drives the main recommendation. It stays in the repository as a reported cross-check.</p>
+    <h3>Replenishment cadence</h3>
+    <p>For each customer with at least three orders, their own median gap between orders is their cadence. A customer is flagged when the time since their last order passes 1.5 times that gap. This is an observed lateness flag, not a churn model, and the project does not claim one.</p>
+    <h3>Revenue decomposition</h3>
+    <p>Revenue equals active customers times orders per customer times average order value. The identity is checked every month (maximum relative error 1.3e-16). Changes are attributed with the LMDI method, which splits a multiplicative change into additive contributions with exactly zero residual.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">5. Findings</h2>
+    <div class="scroll"><table>
+      <caption>Measured from the dataset</caption>
+      <thead><tr><th>Finding</th><th class="n">Figure</th></tr></thead>
+      <tbody>
+        <tr><td>Share of net revenue from the top customer decile</td><td class="n">63.28%</td></tr>
+        <tr><td>Customers who ordered more than once</td><td class="n">72.35%</td></tr>
+        <tr><td>New customers, first 12 months to next 12 months</td><td class="n">4,239 → 1,585 (−62.61%)</td></tr>
+        <tr><td>Year-on-year change from orders per customer</td><td class="n">−£221,645</td></tr>
+        <tr><td>Year-on-year change from average order value</td><td class="n">+£146,696</td></tr>
+        <tr><td>Year-on-year change from number of active customers</td><td class="n">−£31,407</td></tr>
+        <tr><td>Rank correlation: orders against revenue</td><td class="n">0.857</td></tr>
+        <tr><td>Rank correlation: orders against order value</td><td class="n">0.209</td></tr>
+        <tr><td>High-Value Declining customers</td><td class="n">398 (7.71% of revenue)</td></tr>
+        <tr><td>Customers overdue against their own cadence</td><td class="n">668</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Retention.</strong> Pooled retention troughs at 13.57% around months 10 to 11, then rises to 18.07% at month 12. I report that as an observed pattern, not as an anniversary-reorder effect. With about 24 months of data, a cohort reaching month 12 lands inside the next autumn peak, so seasonality and reordering predict the same bump and cannot be separated.</p>
+    <p><strong>Where value comes from.</strong> How often a customer buys explains revenue far better than how much they spend per order. That is why the analysis points to frequency and timing, not basket-size programmes.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">6. Recommendations</h2>
+    <p class="small muted">These are prioritised hypotheses with defined measures. No intervention has been run, and none is claimed to work.</p>
+    <ol>
+      <li><strong>Protect the High-Value Repeat group.</strong> 1,695 customers carry 78.76% of revenue. Prioritise service and availability. Do not discount them: they already buy at full rate.</li>
+      <li><strong>Run a recovery programme for the 398 High-Value Declining customers.</strong> They have proven they buy, and have been quiet for a median of 368 days.</li>
+      <li><strong>Re-time, do not discount, the 668 overdue customers.</strong> Contact each near their own usual reorder point.</li>
+      <li><strong>Fix the second order.</strong> 27.65% of customers never ordered twice.</li>
+      <li><strong>Do not lead with a basket-size push.</strong> In this base, order value is only weakly tied to total revenue.</li>
+    </ol>
+    <p>Every one of these needs a randomised holdout before any reactivation rate can be called an effect.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">7. Measured, simulated and not claimed</h2>
+    <div class="grid2">
+      <div class="card"><h4>Measured</h4><p>Every figure in the findings table, computed by the pipeline from the file and reproducible by rerunning it.</p></div>
+      <div class="card"><h4>Simulated</h4><p>The dashboard's scenario page. Baseline rates are measured. The uplifts are whatever the user types in, so the output is arithmetic on assumptions, labelled hypothetical throughout.</p></div>
+    </div>
+    <p style="margin-top:18px">This project is not an A/B test, a forecast, a churn model, or evidence that any recommendation works.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">8. Limits of this analysis</h2>
+    <ul>
+      <li>A UK giftware retailer, not a B2B quick-commerce platform. Methods transfer; numbers do not.</li>
+      <li>22.76% of rows have no Customer ID and sit outside customer metrics.</li>
+      <li>About 24 months of data cannot separate an anniversary effect from seasonality.</li>
+      <li>"First observed purchase" is not "first ever purchase" for the opening cohort.</li>
+      <li>The file has no product categories, so category analysis is out of scope here. That is the companion project.</li>
+      <li>No marketing spend, channel or pricing data exists, so the cause of the 62.61% fall in new customers is not in the data.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">9. Technical implementation</h2>
+    <div class="grid2">
+      <div class="card"><h4>Data model</h4><p>DuckDB, with a SQL model of customer, order and order-line tables and ten business queries using CTEs and window functions.</p></div>
+      <div class="card"><h4>Pipeline</h4><p>Python and pandas. One command rebuilds everything, and one JSON file feeds every report and dashboard page. No number is typed by hand.</p></div>
+      <div class="card"><h4>Dashboard</h4><p>Five Streamlit pages with Plotly charts: overview, cohorts, segmentation, replenishment and the labelled scenario simulator.</p></div>
+      <div class="card"><h4>Testing</h4><p>52 tests, including an independent recomputation of headline metrics in plain pandas that must match the SQL path.</p></div>
+    </div>
+    <p style="margin-top:18px"><a href="https://github.com/madhvisingh265/retail-cohort-growth-engine">Code, SQL, tests and documentation on GitHub</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">Source</h2>
+    <ul class="small">
+      <li>Chen, D. (2012). <em>Online Retail II</em>. UCI Machine Learning Repository. DOI 10.24432/C5CG6D. CC BY 4.0.</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><p><a href="../index.html#work">← Back to all work</a> · <a href="mailto:madhvisingh265@gmail.com">madhvisingh265@gmail.com</a></p></div></footer>
+</body>
+</html>
