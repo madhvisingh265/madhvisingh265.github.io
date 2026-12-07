@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail cohort and replenishment analytics · Madhvi Singh</title>
+<meta name="description" content="Independent project on UCI Online Retail II: the top 10% of identified customers carry 63.28% of net revenue, order frequency is the largest negative driver of the year-on-year change, and three customer groups are prioritised. Recommendations are untested hypotheses.">
+<meta name="theme-color" content="#F5F1E8">
+<meta property="og:title" content="Revenue here is a frequency problem · Retail cohort and replenishment analytics">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%234A2569'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23F5F1E8'%3EMS%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/v2/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/case.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../index.html">Madhvi Singh<small>The Research Desk</small></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><ul><li><a href="../../index.html#work" aria-current="page">Work</a></li><li><a href="../../index.html#decision-lab">Decision Lab</a></li><li><a href="../../index.html#experience">Experience</a></li><li><a href="../../index.html#more-work">More work</a></li><li><a href="../../index.html#contact">Contact</a></li><li><a class="res" href="../../assets/Madhvi_Singh_Resume.pdf" download>Résumé (PDF)</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+
+<header class="case-head">
+  <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../index.html#work">Selected work</a> / 02</p>
+  <div class="kick"><span class="tag">Growth analytics · Retail</span><span class="tag">Independent project</span><span class="tag">Analysed · recommendations untested</span></div>
+  <h1>Revenue here is a frequency problem: the top 10% of customers carry 63% of it.</h1>
+  <p class="q"><b>The question</b>Where does a retailer's revenue change come from, which customers carry it, and whom should a retention or reactivation effort target first?</p>
+  <p class="result">Falling order frequency, not order value, was the largest negative contributor to the year-on-year change. The analysis points to three customer groups for prioritised follow-up. Those follow-ups are hypotheses; no intervention was run.</p>
+
+  <div class="metrics" role="list">
+    <div class="metric" role="listitem"><span class="v num">63.28%</span><span class="l">of net revenue comes from the top 10% of identified customers</span><span class="stamp measured">Measured</span><span class="c">Denominator: net revenue of 5,852 customers with a Customer ID · Dec 2009 – Dec 2011</span></div>
+    <div class="metric" role="listitem"><span class="v num">−£221,645</span><span class="l">year-on-year contribution of orders per customer, the largest negative driver</span><span class="stamp measured">Measured</span><span class="c">GBP · summed over 12 monthly comparisons, Dec 2010 – Nov 2011 vs a year earlier</span></div>
+    <div class="metric" role="listitem"><span class="v num">398</span><span class="l">High-Value Declining customers, a rule-based group</span><span class="stamp measured">Measured</span><span class="c">A separate rule flags 668 customers overdue against their own reorder cadence.</span></div>
+  </div>
+
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Author of the cleaning pipeline, SQL model, analysis and write-up.</dd></div>
+    <div><dt>Status</dt><dd>Analysed. Recommendations are untested hypotheses. No intervention was run and no effect is claimed.</dd></div>
+    <div><dt>Data</dt><dd>UCI Online Retail II (CC BY 4.0), December 2009 to December 2011. One UK online retailer. Native currency GBP.</dd></div>
+    <div><dt>Boundary</dt><dd>Independent project on public data. Not employer or client work.</dd></div>
+  </dl>
+
+  <figure class="chart rv" id="fig-conc">
+    <p class="ctitle">The top 10% of identified customers carry 63.28% of net revenue</p>
+    <p class="csub">Share of net revenue · customers ranked by net revenue · GBP · denominator: 5,852 identified customers</p>
+    <div class="cv-d"><svg viewBox="0 0 720 168" role="img" aria-labelledby="conc-t conc-d"><title id="conc-t">Revenue concentration</title><desc id="conc-d">Stacked bar. Top 10% of identified customers: 63.28% of net revenue. Other 90%: 36.72%.</desc><line class="grid" x1="8.0" x2="8.0" y1="40" y2="116"/><text class="axis" x="8.0" y="136" text-anchor="start">0%</text><line class="grid" x1="184.0" x2="184.0" y1="40" y2="116"/><text class="axis" x="184.0" y="136" text-anchor="middle">25%</text><line class="grid" x1="360.0" x2="360.0" y1="40" y2="116"/><text class="axis" x="360.0" y="136" text-anchor="middle">50%</text><line class="grid" x1="536.0" x2="536.0" y1="40" y2="116"/><text class="axis" x="536.0" y="136" text-anchor="middle">75%</text><line class="grid" x1="712.0" x2="712.0" y1="40" y2="116"/><text class="axis" x="712.0" y="136" text-anchor="end">100%</text><text class="lbl" x="8" y="26">Top 10% of identified customers</text><text class="lbl" x="461.5" y="26" >Other 90%</text><rect class="bar-acc grow" x="8" y="46" width="445.5" height="64"/><rect class="bar-tint grow" x="453.5" y="46" width="258.5" height="64" style="transition-delay:.25s"/><text class="val fade" x="24" y="86" style="fill:#FBF9F4;font-size:22px">63.28%</text><text class="val fade" x="469.5" y="86" style="font-size:22px">36.72%</text><text class="axis" x="8" y="160">Share of net product revenue, customers with a Customer ID only</text></svg></div><div class="cv-m"><svg viewBox="0 0 360 176" role="img" aria-labelledby="concm-t concm-d"><title id="concm-t">Revenue concentration</title><desc id="concm-d">Stacked bar. Top 10% of identified customers: 63.28% of net revenue. Other 90%: 36.72%.</desc><line class="grid" x1="8.0" x2="8.0" y1="38" y2="104"/><text class="axis" x="8.0" y="122" text-anchor="start">0%</text><line class="grid" x1="180.0" x2="180.0" y1="38" y2="104"/><text class="axis" x="180.0" y="122" text-anchor="middle">50%</text><line class="grid" x1="352.0" x2="352.0" y1="38" y2="104"/><text class="axis" x="352.0" y="122" text-anchor="end">100%</text><text class="lbl" x="8" y="26">Top 10%</text><text class="lbl" x="233.7" y="26">Other 90%</text><rect class="bar-acc grow" x="8" y="42" width="217.7" height="56"/><rect class="bar-tint grow" x="225.7" y="42" width="126.3" height="56" style="transition-delay:.25s"/><text class="val fade" x="20" y="78" style="fill:#FBF9F4;font-size:18px">63.28%</text><text class="val fade" x="237.7" y="78" style="font-size:18px">36.72%</text><text class="axis" x="8" y="148">Share of net product revenue,</text><text class="axis" x="8" y="164">customers with a Customer ID only</text></svg></div>
+    <figcaption><b>Question:</b> how dependent is revenue on a few customers? <b>Source:</b> UCI Online Retail II; the repository's decile query (<code>10_revenue_concentration.sql</code>). <b>Period:</b> Dec 2009 – Dec 2011. <b>Status:</b> <span class="stamp measured">Measured</span> <b>Caveat:</b> rows without a Customer ID (22.76% of rows) are outside this chart; 86.89% of revenue is attributable to identified customers. “Other 90%” is 100% − 63.28%.
+      <details class="tbl-d table-toggle"><summary>View data as table</summary>
+        <div class="scroll" role="region" aria-label="Concentration data table" tabindex="0"><table><caption>Share of net revenue by customer group</caption><thead><tr><th scope="col">Group</th><th class="n" scope="col">Share of net revenue</th></tr></thead><tbody><tr><th scope="row">Top 10% of identified customers</th><td class="n">63.28%</td></tr><tr><th scope="row">Other 90%</th><td class="n">36.72%</td></tr></tbody></table></div>
+      </details></figcaption>
+  </figure>
+</header>
+
+<div class="read">
+  <h2>The 60-second read</h2>
+  <dl>
+    <dt>Question</dt><dd>Where does a retailer's revenue change come from, and which customers should retention target first?</dd>
+    <dt>Why it matters</dt><dd>A fixed retention budget needs a target list, not a broad campaign.</dd>
+    <dt>What I did</dt><dd>Cleaned 1,067,371 invoice lines, measured cohort retention, segmented customers with rules, flagged customers overdue against their own reorder cadence, and decomposed the year-on-year revenue change into its causes.</dd>
+    <dt>Finding</dt><dd>Order frequency is the largest negative contributor (−£221,645); higher order value offsets +£146,696. A small group of customers carries most of the revenue.</dd>
+    <dt>Decision</dt><dd>Protect the 1,695 High-Value Repeat customers, test a recovery programme for the 398 High-Value Declining, and re-time (not discount) outreach to the 668 overdue customers.</dd>
+    <dt>Status</dt><dd><span class="stamp measured">Measured</span> findings. <span class="stamp proposed">Proposed</span> actions, <span class="stamp nottested">Not tested</span>.</dd>
+  </dl>
+</div>
+
+<div class="case-grid">
+<nav class="path" aria-label="On this page">
+  <p class="tag">Decision path</p>
+  <ol>
+    <li><a href="#q">Question</a></li>
+    <li><a href="#m">Method</a></li>
+    <li><a href="#f">Finding</a></li>
+    <li><a href="#d">Decision</a></li>
+    <li><a href="#s">Status</a></li>
+  </ol>
+</nav>
+
+<div class="main-col">
+
+<section class="csec" id="q" aria-labelledby="q-h">
+  <span class="no">01 · QUESTION</span><h2 id="q-h">The decision, and the data behind it</h2>
+  <div class="row"><div class="text">
+    <p>A growth team has a fixed budget for the next intervention. The useful questions are specific: which customers have slowed down, who is overdue to reorder, and whether a revenue fall came from fewer customers, fewer orders per customer, or smaller baskets. A broad campaign answers none of these. This project answers them from transaction history alone, and says where the data cannot.</p>
+    <p>The data is UCI Online Retail II: 1,067,371 invoice lines from a UK online retailer between December 2009 and December 2011. It is real transaction data, licensed CC BY 4.0, and is not copied into the repository; a download script fetches it and records a checksum.</p></div>
+    <aside class="margin"><b>Decision question</b>Where is revenue leaking, and which customers should the next retention or reactivation effort target first?</aside></div>
+  <div class="row"><div class="text">
+    <div class="scroll" role="region" aria-label="Data after cleaning" tabindex="0"><table>
+      <caption>What the file contains · UCI Online Retail II · GBP</caption>
+      <thead><tr><th scope="col">Measure</th><th class="n" scope="col">Value</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Source invoice lines</th><td class="n">1,067,371</td><td><span class="stamp measured">Measured</span></td></tr>
+        <tr><th scope="row">Exact duplicate rows removed</th><td class="n">34,335</td><td><span class="stamp measured">Measured</span></td></tr>
+        <tr><th scope="row">Rows remaining</th><td class="n">1,033,036</td><td><span class="stamp measured">Measured</span></td></tr>
+        <tr><th scope="row">Customers in the identified universe</th><td class="n">5,852</td><td><span class="stamp measured">Measured</span></td></tr>
+        <tr><th scope="row">Orders in that universe</th><td class="n">36,594</td><td><span class="stamp measured">Measured</span></td></tr>
+        <tr><th scope="row">Rows without a Customer ID (after de-duplication)</th><td class="n">22.76%</td><td><span class="stamp measured">Measured</span></td></tr>
+        <tr><th scope="row">Revenue attributable to identified customers</th><td class="n">86.89%</td><td><span class="stamp measured">Measured</span></td></tr>
+        <tr><th scope="row">Net product revenue</th><td class="n">£18,927,399.07</td><td><span class="stamp measured">Measured</span></td></tr>
+      </tbody></table></div></div>
+    <aside class="margin"><b>Fit with the use case</b>One UK giftware retailer, not a current company's data. The methods transfer to a repeat-purchase business; the numbers describe this retailer only.</aside></div>
+</section>
+
+<section class="csec" id="m" aria-labelledby="m-h">
+  <span class="no">02 · METHOD</span><h2 id="m-h">Cleaning is part of the analysis</h2>
+  <div class="row"><div class="text">
+    <p><strong>Clean first.</strong> Exact duplicate rows were removed. The file is not all sales: shipping, admin adjustments, vouchers and test lines are classified by stock code and kept out of revenue. Cancellations and zero-price inventory write-offs are separated, so write-offs do not distort the return rate.</p>
+    <p><strong>Customers without an ID stay visible.</strong> Their rows count toward product revenue but sit outside every customer metric, and the coverage gap is stated wherever a customer figure appears.</p>
+    <p><strong>Cohorts use the full original denominator.</strong> Retention in a month is the cohort customers active in that month divided by the full original cohort size, so it never flatters by dividing by survivors. Months a cohort has not yet reached are left blank, not set to zero.</p>
+    <p><strong>Rules, not clusters, for segments.</strong> Eight rule-based groups come from recency, frequency and monetary quintiles, each with a stated meaning and action. K-Means was tested and not adopted as the working segmentation: it split mostly on spend and did not isolate the high-value, gone-quiet group that drives the main recommendation.</p>
+    <p><strong>Cadence is each customer's own.</strong> For customers with at least three orders, the median gap between their orders is their cadence. A customer is flagged overdue when the time since their last order passes 1.5 times that gap.</p>
+    <p><strong>Decomposition by LMDI.</strong> Revenue equals active customers × orders per customer × average order value. The method splits a change in that product into three additive contributions with zero residual.</p></div>
+    <aside class="margin"><b>LMDI in plain words</b>A way to say how much of a revenue change came from more customers buying, from each customer buying more often, or from each order being larger. The three pieces add back exactly.<b style="margin-top:12px">Overdue is not churn</b>The cadence flag is an observed lateness indicator. It is not a churn model.</aside></div>
+  <div class="row"><div class="text">
+    <details class="disclose"><summary>Method &amp; validation</summary><div class="body"><ul class="small">
+      <li>Ten business SQL queries on DuckDB (CTEs, window functions): counted in the repository.</li>
+      <li>One pipeline rebuilds every output; one JSON file feeds the reports and dashboard pages, so no figure is typed by hand.</li>
+      <li>The revenue identity is checked every month, and an independent recomputation in plain pandas must match the SQL path.</li>
+      <li>Five Streamlit/Plotly dashboard pages exist as source code in the repository; they are not deployed.</li>
+      <li>52 test functions are counted in the repository. <strong>Counted, not executed:</strong> I did not run the test suite for this review, because the dataset is not committed and its host was unreachable from the build environment.</li>
+    </ul></div></details>
+    <details class="disclose"><summary>Data &amp; assumptions</summary><div class="body"><ul class="small">
+      <li>Net revenue is defined once and used identically in the SQL, the Python and the tests. Native currency is GBP; no conversion is shown.</li>
+      <li>“First observed purchase” is not “first ever purchase”, particularly for the opening December 2009 cohort, which includes customers acquired earlier.</li>
+      <li>The file has no marketing spend, channel or pricing data, so causes of acquisition changes cannot be read from it.</li>
+    </ul></div></details>
+  </div></div>
+</section>
+
+<section class="csec" id="f" aria-labelledby="f-h">
+  <span class="no">03 · FINDING</span><h2 id="f-h">Order frequency is the largest negative driver</h2>
+  <div class="row"><div class="text">
+    <p>The year-on-year decomposition is unambiguous about direction. Fewer orders per customer reduced revenue by £221,645. A higher average order value added back £146,696. A smaller number of active customers contributed −£31,407.</p></div>
+    <aside class="margin"><b>What to notice</b>The longest bar is the frequency effect. Order value moves the other way but does not close the gap on its own.</aside></div>
+
+  <div class="row"><div class="span">
+  <figure class="chart" id="fig-lmdi">
+    <p class="ctitle">Lower order frequency was the largest drag on revenue year on year</p>
+    <p class="csub">Contribution to revenue change · GBP · bars float in sequence for comparison; no total is shown or claimed</p>
+    <div class="cv-d"><svg viewBox="0 0 720 350" role="img" aria-labelledby="lmdi-t lmdi-d"><title id="lmdi-t">Year-on-year revenue decomposition (LMDI)</title><desc id="lmdi-d">Floating bars in pounds sterling. Orders per customer: minus 221,645. Average order value: plus 146,696. Active customers: minus 31,407. No total is claimed.</desc><rect x="8" y="2" width="12" height="12" class="bar-acc"/><text class="axis" x="26" y="13">reduces revenue</text><rect x="170" y="2" width="12" height="12" class="bar-pos"/><text class="axis" x="188" y="13">raises revenue</text><line class="grid" x1="86" x2="712" y1="274.3" y2="274.3"/><text class="axis" x="78" y="278.3" text-anchor="end">−£250k</text><line class="grid" x1="86" x2="712" y1="236.0" y2="236.0"/><text class="axis" x="78" y="240.0" text-anchor="end">−£200k</text><line class="grid" x1="86" x2="712" y1="197.7" y2="197.7"/><text class="axis" x="78" y="201.7" text-anchor="end">−£150k</text><line class="grid" x1="86" x2="712" y1="159.3" y2="159.3"/><text class="axis" x="78" y="163.3" text-anchor="end">−£100k</text><line class="grid" x1="86" x2="712" y1="121.0" y2="121.0"/><text class="axis" x="78" y="125.0" text-anchor="end">−£50k</text><line class="grid" x1="86" x2="712" y1="82.7" y2="82.7"/><text class="axis" x="78" y="86.7" text-anchor="end">£0</text><line class="zero" x1="86" x2="712" y1="82.7" y2="82.7"/><rect class="bar-acc growy" x="130" y="82.7" width="120" height="169.9" style="--d:0.0s;transform-origin:50% 0%"/><text class="val fade" x="190.0" y="274.6" text-anchor="middle" style="--d:0.3s">−£221,645</text><text class="axis fade" x="190.0" y="290.6" text-anchor="middle" style="--d:0.3s">reduced revenue</text><text class="lbl" x="190.0" y="316" text-anchor="middle">Orders per customer</text><text class="axis" x="190.0" y="334" text-anchor="middle">(order frequency)</text><rect class="bar-pos growy" x="330" y="140.1" width="120" height="112.5" style="--d:0.2s;transform-origin:50% 100%"/><line class="fade" x1="250" x2="330" y1="252.6" y2="252.6" stroke="#17151F" stroke-dasharray="4 3" style="--d:0.4s"/><text class="val fade" x="390.0" y="116.1" text-anchor="middle" style="--d:0.5s">+£146,696</text><text class="axis fade" x="390.0" y="132.1" text-anchor="middle" style="--d:0.5s">raised revenue</text><text class="lbl" x="390.0" y="316" text-anchor="middle">Average order value</text><rect class="bar-acc growy" x="530" y="140.1" width="120" height="24.1" style="--d:0.4s;transform-origin:50% 0%"/><line class="fade" x1="450" x2="530" y1="140.1" y2="140.1" stroke="#17151F" stroke-dasharray="4 3" style="--d:0.6000000000000001s"/><text class="val fade" x="590.0" y="186.2" text-anchor="middle" style="--d:0.7s">−£31,407</text><text class="axis fade" x="590.0" y="202.2" text-anchor="middle" style="--d:0.7s">reduced revenue</text><text class="lbl" x="590.0" y="316" text-anchor="middle">Active customers</text><text class="axis" x="590.0" y="334" text-anchor="middle">(number buying)</text></svg></div><div class="cv-m"><svg viewBox="0 0 360 330" role="img" aria-labelledby="lmdim-t lmdim-d"><title id="lmdim-t">Year-on-year revenue decomposition (LMDI)</title><desc id="lmdim-d">Floating bars in pounds sterling. Orders per customer: minus 221,645. Average order value: plus 146,696. Active customers: minus 31,407. No total is claimed.</desc><rect x="4" y="2" width="12" height="12" class="bar-acc"/><text class="axis" x="22" y="13">reduces revenue</text><rect x="176" y="2" width="12" height="12" class="bar-pos"/><text class="axis" x="194" y="13">raises revenue</text><line class="grid" x1="52" x2="356" y1="243.3" y2="243.3"/><text class="axis" x="48" y="247.3" text-anchor="end">−£250k</text><line class="grid" x1="52" x2="356" y1="209.6" y2="209.6"/><text class="axis" x="48" y="213.6" text-anchor="end">−£200k</text><line class="grid" x1="52" x2="356" y1="175.9" y2="175.9"/><text class="axis" x="48" y="179.9" text-anchor="end">−£150k</text><line class="grid" x1="52" x2="356" y1="142.3" y2="142.3"/><text class="axis" x="48" y="146.3" text-anchor="end">−£100k</text><line class="grid" x1="52" x2="356" y1="108.6" y2="108.6"/><text class="axis" x="48" y="112.6" text-anchor="end">−£50k</text><line class="grid" x1="52" x2="356" y1="74.9" y2="74.9"/><text class="axis" x="48" y="78.9" text-anchor="end">£0</text><line class="zero" x1="52" x2="356" y1="74.9" y2="74.9"/><rect class="bar-acc growy" x="64" y="74.9" width="80" height="149.2" style="--d:0.0s;transform-origin:50% 0%"/><text class="val fade" x="104.0" y="242.2" text-anchor="middle" style="font-size:13px">−£221,645</text><text class="axis fade" x="104.0" y="256.2" text-anchor="middle">reduced</text><text class="lbl" x="104.0" y="278" text-anchor="middle">Orders per</text><text class="lbl" x="104.0" y="294" text-anchor="middle">customer</text><rect class="bar-pos growy" x="164" y="125.4" width="80" height="98.8" style="--d:0.2s;transform-origin:50% 100%"/><line class="fade" x1="144" x2="164" y1="224.2" y2="224.2" stroke="#17151F" stroke-dasharray="4 3"/><text class="val fade" x="204.0" y="103.4" text-anchor="middle" style="font-size:13px">+£146,696</text><text class="axis fade" x="204.0" y="117.4" text-anchor="middle">raised</text><text class="lbl" x="204.0" y="278" text-anchor="middle">Average</text><text class="lbl" x="204.0" y="294" text-anchor="middle">order value</text><rect class="bar-acc growy" x="264" y="125.4" width="80" height="21.1" style="--d:0.4s;transform-origin:50% 0%"/><line class="fade" x1="244" x2="264" y1="125.4" y2="125.4" stroke="#17151F" stroke-dasharray="4 3"/><text class="val fade" x="304.0" y="164.5" text-anchor="middle" style="font-size:13px">−£31,407</text><text class="axis fade" x="304.0" y="178.5" text-anchor="middle">reduced</text><text class="lbl" x="304.0" y="278" text-anchor="middle">Active</text><text class="lbl" x="304.0" y="294" text-anchor="middle">customers</text></svg></div>
+    <figcaption><b>Question:</b> which factor moved revenue? <b>Source:</b> LMDI output of the repository pipeline. <b>Period:</b> Each month from Dec 2010 to Nov 2011 compared with the same month a year earlier (Dec 2009 to Nov 2010). Partial December 2011 is excluded. <b>Unit:</b> GBP. <b>Status:</b> <span class="stamp measured">Measured</span> <b>Caveat:</b> each value is a sum of 12 monthly year-on-year contributions. The repository documents give the values, not the months; the months here are read from the pipeline code. Start and end revenue are not shown and the sum of the three is not presented as the total revenue change.
+      <details class="tbl-d table-toggle"><summary>View data as table</summary>
+        <div class="scroll" role="region" aria-label="LMDI data table" tabindex="0"><table><caption>Year-on-year LMDI contributions · GBP · exact values</caption><thead><tr><th scope="col">Component</th><th class="n" scope="col">Contribution (£)</th><th scope="col">Direction</th></tr></thead><tbody>
+          <tr><th scope="row">Orders per customer</th><td class="n">−221,644.85</td><td>Reduced revenue</td></tr>
+          <tr><th scope="row">Average order value</th><td class="n">+146,696.23</td><td>Raised revenue</td></tr>
+          <tr><th scope="row">Active customers</th><td class="n">−31,406.92</td><td>Reduced revenue</td></tr></tbody></table></div>
+      </details></figcaption>
+  </figure></div></div>
+
+  <div class="row"><div class="text">
+    <p><strong>Retention troughs, then rises, and the cause is not identifiable.</strong> Pooled retention troughs at 13.57% around months 10 to 11 after acquisition, then rises to 18.07% at month 12. This is an observed pattern, not an anniversary-reorder effect.</p></div>
+    <aside class="margin"><b>How retention is pooled</b>Customers active at month <i>m</i> ÷ the combined size of only those cohorts old enough to be observed at month <i>m</i>. The opening December 2009 cohort is excluded. Pooled on counts, not by averaging percentages.<b style="margin-top:12px">Why not an anniversary effect</b>With about 24 months of data, a cohort reaching month 12 lands inside the next autumn peak, so seasonality and reordering predict the same bump and cannot be separated.</aside></div>
+</section>
+
+<section class="csec" id="d" aria-labelledby="d-h">
+  <span class="no">04 · DECISION</span><h2 id="d-h">Three groups to prioritise, as hypotheses</h2>
+  <div class="row"><div class="span">
+    <p class="hyp-ribbon"><span class="stamp proposed">Proposed</span><span class="stamp nottested">Not tested</span><strong>Hypotheses. No intervention was tested.</strong> Any effect needs a randomised holdout before it can be called one.</p>
+    <div class="scroll" role="region" aria-label="Action matrix" tabindex="0"><table>
+      <caption>Customer groups and suggested next step · counts only, no customer IDs</caption>
+      <thead><tr><th scope="col">Group</th><th class="n" scope="col">Customers</th><th class="n" scope="col">Share of identified-customer revenue</th><th scope="col">Suggested action (hypothesis)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">High-Value Repeat</th><td class="n">1,695</td><td class="n">78.76%</td><td>Protect: prioritise service and availability. Do not discount; they already buy at full rate.</td></tr>
+        <tr><th scope="row">High-Value Declining</th><td class="n">398</td><td class="n">not shown</td><td>Recover: build a named, personal follow-up for customers who have proven they buy and have gone quiet.</td></tr>
+        <tr><th scope="row">Overdue against own cadence</th><td class="n">668</td><td class="n">not shown</td><td>Re-time, do not discount: contact each customer near their own usual reorder point.</td></tr>
+      </tbody></table></div>
+    <p class="small muted">The groups come from different rules and may overlap; the repository documents do not report the overlap. “Not shown” means the figure is outside the verified set used on this page. Also worth examining: the second-order journey, because many customers never place a second order.</p>
+  </div></div>
+</section>
+
+<section class="csec" id="s" aria-labelledby="s-h">
+  <span class="no">05 · STATUS</span><h2 id="s-h">What is measured, what is not claimed</h2>
+  <div class="row"><div class="text">
+    <p><strong>Measured.</strong> Every figure on this page was computed by the pipeline from the dataset and is reproducible by re-running it. I did not re-run it for this review (see Method &amp; validation).</p>
+    <p><strong>Proposed.</strong> The recommendations are judgement informed by the measured groups. They are prioritised hypotheses with no test behind them.</p>
+    <p><strong>Not claimed.</strong> This is not an A/B test, a forecast, a churn model, or evidence that any recommendation works.</p></div>
+    <aside class="margin"><b>Scenario simulator</b>The repository's dashboard includes a scenario page that multiplies measured baselines by uplifts a user types in. It is arithmetic on assumptions and is not shown here.</aside></div>
+  <div class="row"><div class="text">
+    <details class="disclose"><summary>Limitations</summary><div class="body"><ul class="small">
+      <li>One UK giftware retailer; historical data, not current company data.</li>
+      <li>22.76% of rows have no Customer ID and sit outside every customer metric.</li>
+      <li>About 24 months of data cannot separate an anniversary effect from seasonality.</li>
+      <li>The overdue flag is a cadence indicator, not a churn model.</li>
+      <li>The file has no product categories, so category analysis is out of scope here.</li>
+    </ul></div></details>
+    <p class="small"><strong>Source:</strong> Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. DOI 10.24432/C5CG6D. CC BY 4.0.<br><a class="lnk" href="https://github.com/madhvisingh265/retail-cohort-growth-engine" rel="noopener">Code, SQL and documentation on GitHub →</a></p>
+  </div></div>
+</section>
+
+</div>
+</div>
+
+<div class="next">
+  <div><span class="tag">Next project</span><h2>03 · Trust and silence in fresher job-platform reviews</h2><p class="muted">Review research on Naukri, Internshala and Unstop, and a proposed product fix.</p>
+    <div class="actions"><a class="btn arrow" href="../fresher-platforms-prd/">See the project</a></div>
+    <p class="small muted" style="margin-top:12px">Previous: <a href="../category-brand-growth-lab/">01 · Category and brand growth lab</a></p></div>
+  <div><span class="tag">Résumé and contact</span><h2>Take the evidence with you</h2><p class="muted">A two-page résumé, plus LinkedIn and GitHub.</p>
+    <div class="actions"><a class="btn primary" href="../../assets/Madhvi_Singh_Resume.pdf" download>Résumé (PDF)</a><a class="btn" href="https://www.linkedin.com/in/madhvi-singh265/" rel="noopener">LinkedIn</a><a class="lnk" href="../../index.html#contact">All contact options</a></div></div>
+</div>
+
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p>Independent case studies use public data and public sources. They are not employer or client work. Figures are labelled Measured, Observed, Modelled, Assumption, Proposed, Simulated or Not tested.</p>
+<p><a href="https://www.linkedin.com/in/madhvi-singh265/" rel="noopener">LinkedIn</a> · <a href="https://github.com/madhvisingh265" rel="noopener">GitHub</a> · <a href="../../assets/Madhvi_Singh_Resume.pdf" download>Résumé (PDF)</a></p>
+</div></footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
