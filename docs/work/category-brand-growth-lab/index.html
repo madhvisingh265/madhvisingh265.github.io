@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Category and brand growth experimentation lab · Madhvi Singh</title>
+<meta name="description" content="Independent project on The Complete Journey grocery data: new category buyers repeat more than new brand buyers (36.15% vs 23.72% by 90 days), and only one of three proposed experiments can be powered. No experiment was run.">
+<meta name="theme-color" content="#F5F1E8">
+<meta property="og:title" content="Which grocery growth test can this data actually power? One of three.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%234A2569'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23F5F1E8'%3EMS%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/v2/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/case.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../index.html">Madhvi Singh<small>The Research Desk</small></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><ul><li><a href="../../index.html#work" aria-current="page">Work</a></li><li><a href="../../index.html#decision-lab">Decision Lab</a></li><li><a href="../../index.html#experience">Experience</a></li><li><a href="../../index.html#more-work">More work</a></li><li><a href="../../index.html#contact">Contact</a></li><li><a class="res" href="../../assets/Madhvi_Singh_Resume.pdf" download>Résumé (PDF)</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+
+<header class="case-head">
+  <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../../index.html#work">Selected work</a> / 01</p>
+  <div class="kick"><span class="tag">Growth experimentation · Grocery retail</span><span class="tag">Independent project</span><span class="tag">Analysed · experiments proposed, none run</span></div>
+  <h1>Which grocery growth test can this data actually power? One of three.</h1>
+  <p class="q"><b>The question</b>Where can a grocer grow by getting shoppers to adopt new categories and brands, do those first purchases stick, and which experiments could the available data support?</p>
+  <p class="result">New category buyers repeat more than new brand buyers. Of three proposed experiments, only the complementary-recommendation test can be powered from this panel. None has been run, and no campaign or coupon effect can be claimed.</p>
+
+  <div class="metrics" role="list">
+    <div class="metric" role="listitem"><span class="v num">36.15% vs 23.72%</span><span class="l">repeat within 90 days: new category buyers vs new brand buyers</span><span class="stamp measured">Measured</span><span class="c">Kaplan–Meier, censoring-adjusted · 2,467 households, 1,445,025 cleaned lines · Jan 2017 – Jan 2018</span></div>
+    <div class="metric" role="listitem"><span class="v num">1 of 3</span><span class="l">proposed experiment designs adequately powered</span><span class="stamp modelled">Modelled</span><span class="c">Sample-size arithmetic on measured baselines and an assumed 15% relative lift, 80% power</span></div>
+    <div class="metric" role="listitem"><span class="v num">0 of 4</span><span class="l">pre-period metrics balanced between targeted and untargeted households</span><span class="stamp measured">Measured</span><span class="c">So no campaign or coupon effect is claimed</span></div>
+  </div>
+
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Built the cleaning pipeline, SQL queries, tests and write-up in the project repository.</dd></div>
+    <div><dt>Status</dt><dd>Analysed. Experiment designs are sized on measured baselines. Nothing has been run and no effect is claimed.</dd></div>
+    <div><dt>Data</dt><dd>The Complete Journey (84.51°, CC0): one year of US grocery shoppers, January 2017 to January 2018. 2,469 households in the file, 2,467 analysed.</dd></div>
+    <div><dt>Boundary</dt><dd>Independent project on public data. Households, not retailers: the methods transfer to a repeat-purchase business, the numbers describe this grocer's shoppers only.</dd></div>
+  </dl>
+
+  <figure class="chart rv" id="fig-km">
+    <p class="ctitle">New category buyers repeat more than new brand buyers</p>
+    <p class="csub">Share of new buyers who buy again · by 30 and 90 days · Kaplan–Meier, censoring-adjusted</p>
+    <div class="cv-d"><svg viewBox="0 0 720 304" role="img" aria-labelledby="km-t km-d"><title id="km-t">Repeat purchase by 30 and 90 days</title><desc id="km-d">Censoring-adjusted repeat rates. New category buyers: 17.11 percent by 30 days and 36.15 percent by 90 days. New brand buyers: 11.43 percent by 30 days and 23.72 percent by 90 days.</desc><line class="grid" x1="150.0" x2="150.0" y1="14" y2="256"/><text class="axis" x="150.0" y="276" text-anchor="middle">0%</text><line class="grid" x1="246.0" x2="246.0" y1="14" y2="256"/><text class="axis" x="246.0" y="276" text-anchor="middle">10%</text><line class="grid" x1="342.0" x2="342.0" y1="14" y2="256"/><text class="axis" x="342.0" y="276" text-anchor="middle">20%</text><line class="grid" x1="438.0" x2="438.0" y1="14" y2="256"/><text class="axis" x="438.0" y="276" text-anchor="middle">30%</text><line class="grid" x1="534.0" x2="534.0" y1="14" y2="256"/><text class="axis" x="534.0" y="276" text-anchor="middle">40%</text><line class="grid" x1="630.0" x2="630.0" y1="14" y2="256"/><text class="axis" x="630.0" y="276" text-anchor="middle">50%</text><text class="lbl" x="0" y="30" style="font-weight:600">Category buyers</text><text class="axis" x="140" y="57" text-anchor="end">by 30 days</text><rect class="bar-tint grow" x="150" y="40" width="164.3" height="28" style="transition-delay:0s"/><text class="val fade" x="322.3" y="59">17.11%</text><text class="axis" x="140" y="99" text-anchor="end">by 90 days</text><rect class="bar-acc grow" x="150" y="82" width="347.0" height="28" style="transition-delay:.2s"/><text class="val fade" x="505.0" y="101">36.15%</text><text class="lbl" x="0" y="156" style="font-weight:600">Brand buyers</text><text class="axis" x="140" y="183" text-anchor="end">by 30 days</text><rect class="bar-tint grow" x="150" y="166" width="109.7" height="28" style="transition-delay:0s"/><text class="val fade" x="267.7" y="185">11.43%</text><text class="axis" x="140" y="225" text-anchor="end">by 90 days</text><rect class="bar-acc grow" x="150" y="208" width="227.7" height="28" style="transition-delay:.2s"/><text class="val fade" x="385.7" y="227">23.72%</text><text class="axis" x="0" y="298">Share of new buyers who buy again · Kaplan–Meier estimate, uses partial follow-up (see caption)</text></svg></div><div class="cv-m"><svg viewBox="0 0 360 330" role="img" aria-labelledby="kmm-t kmm-d"><title id="kmm-t">Repeat purchase by 30 and 90 days</title><desc id="kmm-d">Censoring-adjusted repeat rates. New category buyers: 17.11 percent by 30 days and 36.15 percent by 90 days. New brand buyers: 11.43 percent by 30 days and 23.72 percent by 90 days.</desc><text class="lbl" x="8" y="18" style="font-weight:600">Category buyers</text><text class="axis" x="8" y="40">by 30 days</text><rect class="bar-tint grow" x="8" y="46" width="93.8" height="24" style="transition-delay:0s"/><text class="val fade" x="109.8" y="64">17.11%</text><text class="axis" x="8" y="92">by 90 days</text><rect class="bar-acc grow" x="8" y="98" width="198.1" height="24" style="transition-delay:0s"/><text class="val fade" x="214.1" y="116">36.15%</text><text class="lbl" x="8" y="156" style="font-weight:600">Brand buyers</text><text class="axis" x="8" y="178">by 30 days</text><rect class="bar-tint grow" x="8" y="184" width="62.6" height="24" style="transition-delay:0s"/><text class="val fade" x="78.6" y="202">11.43%</text><text class="axis" x="8" y="230">by 90 days</text><rect class="bar-acc grow" x="8" y="236" width="130.0" height="24" style="transition-delay:0s"/><text class="val fade" x="146.0" y="254">23.72%</text><text class="axis" x="8" y="288">Bar scale 0–50% of new buyers · Kaplan–Meier</text></svg></div>
+    <figcaption><b>Question:</b> do first purchases stick? <b>Source:</b> The Complete Journey, repository pipeline output. <b>Period:</b> January 2017 – January 2018; adoption measured in weeks 14–53. <b>Unit:</b> % of new buyers. <b>Status:</b> <span class="stamp measured">Measured</span> <b>Caveat:</b> the file ends on 1 January 2018, so late adopters have little time to repeat; Kaplan–Meier uses their partial follow-up. The full curves are not drawn here because the curve data is not part of the verified set; only these two time points are shown. A brand is a manufacturer-code proxy, not a named brand.
+      <details class="tbl-d table-toggle"><summary>View data as table</summary>
+        <div class="scroll" role="region" aria-label="Repeat rates table" tabindex="0"><table><caption>Repeat purchase rates, Kaplan–Meier</caption><thead><tr><th scope="col">Behaviour</th><th class="n" scope="col">By 30 days</th><th class="n" scope="col">By 90 days</th></tr></thead><tbody><tr><th scope="row">New category buyers</th><td class="n">17.11%</td><td class="n">36.15%</td></tr><tr><th scope="row">New brand buyers</th><td class="n">11.43%</td><td class="n">23.72%</td></tr></tbody></table></div>
+      </details></figcaption>
+  </figure>
+</header>
+
+<div class="read">
+  <h2>The 60-second read</h2>
+  <dl>
+    <dt>Question</dt><dd>Where can a grocer grow through new categories and brands, and which tests could prove it?</dd>
+    <dt>Why it matters</dt><dd>A growth team can only act on a test it can power. An underpowered test produces a result that proves nothing.</dd>
+    <dt>What I did</dt><dd>Cleaned 1,469,307 transaction lines to a 1,445,025-line analysis table, measured category and brand adoption with a washout window, corrected repeat rates for right-censoring, mapped co-purchase, and sized three experiments on measured baselines.</dd>
+    <dt>Finding</dt><dd>At 90 days, 36.15% of new category buyers repeat against 23.72% of new brand buyers. Only the complementary-recommendation experiment is within reach of this panel.</dd>
+    <dt>Decision</dt><dd>Run the cross-sell test first, and treat category-discovery and brand-incentive tests as needing live traffic or a far larger panel.</dd>
+    <dt>Status</dt><dd><span class="stamp measured">Measured</span> findings. <span class="stamp modelled">Modelled</span> sample sizes. <span class="stamp proposed">Proposed</span> experiments, <span class="stamp nottested">Not tested</span>.</dd>
+  </dl>
+</div>
+
+<div class="case-grid">
+<nav class="path" aria-label="On this page"><p class="tag">Decision path</p><ol><li><a href="#q">Question</a></li><li><a href="#m">Method</a></li><li><a href="#f">Finding</a></li><li><a href="#d">Decision</a></li><li><a href="#s">Status</a></li></ol></nav>
+<div class="main-col">
+
+<section class="csec" id="q" aria-labelledby="q-h">
+  <span class="no">01 · QUESTION</span><h2 id="q-h">Growth that has to be proved, not assumed</h2>
+  <div class="row"><div class="text">
+    <p>A grocer's growth owner has three levers: get shoppers to start buying a category they skip, get them to try a new brand, and get them to add a complementary item to the basket. Each lever can look promising in transaction history and still fail as a test. This project measures where headroom exists, whether new purchases stick, and which experiments the available data could actually power.</p>
+    <p>The data is The Complete Journey: one year of whole-store transactions from 2,469 US households, with coupon, campaign and promotion history. It is licensed CC0 and is not copied into the repository; a download script fetches it and records a checksum for each table.</p></div>
+    <aside class="margin"><b>Decision question</b>Which new-category, new-brand or cross-sell test is worth running, and can this data support it?</aside></div>
+  <div class="row"><div class="text">
+    <div class="scroll" role="region" aria-label="Analysis population" tabindex="0"><table>
+      <caption>Analysis population after cleaning · The Complete Journey</caption>
+      <thead><tr><th scope="col">Measure</th><th class="n" scope="col">Value</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Raw transaction lines</th><td class="n">1,469,307</td><td><span class="stamp measured">Measured</span></td></tr>
+        <tr><th scope="row">Cleaned transaction lines</th><td class="n">1,445,025</td><td><span class="stamp measured">Measured</span></td></tr>
+        <tr><th scope="row">Households analysed (2,469 in file)</th><td class="n">2,467</td><td><span class="stamp measured">Measured</span></td></tr>
+        <tr><th scope="row">Baskets</th><td class="n">141,243</td><td><span class="stamp measured">Measured</span></td></tr>
+        <tr><th scope="row">Categories</th><td class="n">300</td><td><span class="stamp measured">Measured</span></td></tr>
+        <tr><th scope="row">Rows removed (fuel, till adjustments, gift cards, no category)</th><td class="n">1.33% of rows, 8.99% of spend</td><td><span class="stamp measured">Measured</span></td></tr>
+      </tbody></table></div></div>
+    <aside class="margin"><b>Why both exclusion figures</b>Fuel lines are few but expensive. Reporting only the 1.33% of rows would hide that the exclusion removes about 9% of spend.</aside></div>
+</section>
+
+<section class="csec" id="m" aria-labelledby="m-h">
+  <span class="no">02 · METHOD</span><h2 id="m-h">Three decisions that protect the numbers</h2>
+  <div class="row"><div class="text">
+    <p><strong>A washout window.</strong> Weeks 1–13 are used only to see what a household already buys. Adoption is measured in weeks 14–53, among households active in both windows that did not buy the category in the look-back. Without this, a household's first purchase in the file would be called a first purchase, when most are routine repeats that happen to be the first visible.</p>
+    <p><strong>Brand is a proxy, and some categories are excluded.</strong> The brand column holds only a National or Private tier flag, so brands are proxied by manufacturer code within a category. In 60 categories one code covers more than 70% of lines, where adopting the brand is the same event as adopting the category. Those are gated out; 207 of 300 categories pass every gate.</p>
+    <p><strong>Right-censoring is corrected, not ignored.</strong> A household that first buys in week 50 has two weeks to repeat. Repeat is reported as a restricted rate (only households with the full window) and as a Kaplan–Meier estimate that uses partial follow-up. The naive rate understates 90-day repeat by a median of 3.5 percentage points.</p></div>
+    <aside class="margin"><b>First observed, not first ever</b>With one year of data, purchases before 2017 are unobserved. Adoption rates are upper bounds on true new-to-category behaviour.<b style="margin-top:12px">Why not just compare</b>A naive comparison of repeat rates would favour whichever group was adopted earlier in the year.</aside></div>
+  <div class="row"><div class="text">
+    <details class="disclose"><summary>Method &amp; validation</summary><div class="body"><ul class="small">
+      <li>Ten business SQL queries on DuckDB (CTEs, window functions) are counted in the repository; each answers a stated business question.</li>
+      <li>The Python implementation of each metric is tested against the SQL in an independent-recomputation test.</li>
+      <li>Six Streamlit/Plotly dashboard pages exist as source code in the repository; they are not deployed.</li>
+      <li>89 test functions are counted in the repository. <strong>Counted, not executed:</strong> I did not run the suite for this review, because the dataset is not committed and its host was not reachable from the build environment.</li>
+    </ul></div></details>
+    <details class="disclose"><summary>Data &amp; assumptions</summary><div class="body"><ul class="small">
+      <li>Windows (weeks 1–13 and 14–53), the 70% concentration gate, minimum sample floors and the 15% relative lift used for sizing are chosen parameters, not estimates. <span class="stamp assumption">Assumption</span></li>
+      <li>Basket-rule thresholds: support at least 1%, confidence at least 10%, lift at least 1.2, at least 200 pair baskets.</li>
+      <li>Currency in the source data is US dollars.</li>
+    </ul></div></details>
+  </div></div>
+</section>
+
+<section class="csec" id="f" aria-labelledby="f-h">
+  <span class="no">03 · FINDING</span><h2 id="f-h">Categories stick more than brands; most campaign comparisons mislead</h2>
+  <div class="row"><div class="text">
+    <p><strong>Headroom.</strong> Median category penetration is 24.81% of households, and only 7 of 300 categories reach 80%. Median category adoption is 18.24% and median brand adoption is 9.59%. Infant formula, diapers and prepaid wireless rank highest on a prioritisation score, but that score assumes a non-adopter converts like an observed adopter, so it is a ranking input, not a forecast. <span class="stamp measured">Measured</span> <span class="stamp modelled">Modelled</span></p>
+    <p><strong>Where switching happens.</strong> Of 207 profiled categories, 20 are switching categories and 95 are habit categories where spend concentrates on one brand (median loyalty share 0.86); the remainder are mixed. Brand-trial incentives belong, if anywhere, in the 20. <span class="stamp measured">Measured</span> <span class="stamp proposed">Proposed</span></p></div>
+    <aside class="margin"><b>Reading the repeat gap</b>A brand is a narrower behaviour than a category, so fewer triers return to the same brand. A trial incentive that buys a first purchase without a repeat is a discount.</aside></div>
+  <div class="row"><div class="text">
+    <p><strong>Complementary pairs.</strong> 2,150 category pairs pass the co-purchase thresholds. The clearest asymmetry points one way: 69.6% of hot-dog baskets contain buns, but only 13.0% of bun baskets contain hot dogs. Denominator: baskets containing the first item, among baskets in the analysis table. This is a direction of association, not a cause. The name of the single strongest-lift pair is not published here because the source outputs still disagree on its label. <span class="stamp observed">Observed</span></p>
+    <p><strong>Campaigns and coupons.</strong> Targeted households spend far more than untargeted ones, but they already differed before any analysed campaign: none of four pre-period metrics was balanced. The gap measures who was chosen, not what a campaign did. Coupon-assisted first purchases repeat at 21.61% by 90 days against 24.51% for other first purchases; that is also self-selected, and no conclusion follows. <span class="stamp measured">Measured</span> <span class="stamp nottested">Not tested</span></p></div>
+    <aside class="margin"><b>Association is not causation</b>Shared occasion and shelf adjacency both produce lift without any complementarity that a recommendation could create.</aside></div>
+</section>
+
+<section class="csec" id="d" aria-labelledby="d-h">
+  <span class="no">04 · DECISION</span><h2 id="d-h">Run the cross-sell test; do not run the other two on this panel</h2>
+  <div class="row"><div class="span">
+  <figure class="chart rv" id="fig-feas">
+    <p class="ctitle">Only the cross-sell test fits inside this panel</p>
+    <p class="csub">Households needed per arm vs eligible pool · 15% relative lift, 80% power</p>
+    <div class="cv-d"><svg viewBox="0 0 720 360" role="img" aria-labelledby="feas-t feas-d"><title id="feas-t">Experiment sample needed versus eligible households</title><desc id="feas-d">For each of three proposed experiments, households needed per arm against the eligible pool in this panel. Design A needs about 8,600 per arm and the pool is 2,111. Design B needs about 42,000 per arm and the pool is 1,892. Design C needs about 380 per arm and the pool is 873.</desc><line class="grid" x1="190.0" x2="190.0" y1="8" y2="318"/><text class="axis" x="190.0" y="338" text-anchor="middle">0</text><line class="grid" x1="287.8" x2="287.8" y1="8" y2="318"/><text class="axis" x="287.8" y="338" text-anchor="middle">10,000</text><line class="grid" x1="385.6" x2="385.6" y1="8" y2="318"/><text class="axis" x="385.6" y="338" text-anchor="middle">20,000</text><line class="grid" x1="483.3" x2="483.3" y1="8" y2="318"/><text class="axis" x="483.3" y="338" text-anchor="middle">30,000</text><line class="grid" x1="581.1" x2="581.1" y1="8" y2="318"/><text class="axis" x="581.1" y="338" text-anchor="middle">40,000</text><text class="lbl" x="0" y="26" style="font-weight:600">Design A</text><text class="axis" x="0" y="44">Category discovery</text><rect class="bar-acc grow" x="190" y="12" width="84.1" height="26" style="transition-delay:0s"/><text class="val fade" x="282.1" y="31">~8,600 needed per arm</text><rect class="bar-tint grow" x="190" y="46" width="20.6" height="26" style="transition-delay:.2s"/><text class="val fade" x="218.6" y="65">2,111 eligible</text><text class="lbl" x="0" y="66" style="font-weight:600">Cannot be powered</text><text class="lbl" x="0" y="128" style="font-weight:600">Design B</text><text class="axis" x="0" y="146">Brand incentive</text><rect class="bar-acc grow" x="190" y="114" width="410.7" height="26" style="transition-delay:0s"/><text class="val fade" x="592.7" y="133" text-anchor="end" style="fill:#FBF9F4">~42,000 needed per arm</text><rect class="bar-tint grow" x="190" y="148" width="18.5" height="26" style="transition-delay:.2s"/><text class="val fade" x="216.5" y="167">1,892 eligible</text><text class="lbl" x="0" y="168" style="font-weight:600">Cannot be powered</text><text class="lbl" x="0" y="230" style="font-weight:600">Design C</text><text class="axis" x="0" y="248">Cross-sell</text><rect class="bar-acc grow" x="190" y="216" width="3.7" height="26" style="transition-delay:0s"/><text class="val fade" x="201.7" y="235">~380 needed per arm</text><rect class="bar-tint grow" x="190" y="250" width="8.5" height="26" style="transition-delay:.2s"/><text class="val fade" x="206.5" y="269">873 eligible</text><text class="lbl" x="0" y="270" style="font-weight:600">Can be powered</text><text class="axis" x="0" y="356">Households. Dark bar: needed in each arm. Outlined bar: eligible pool in this panel.</text></svg></div><div class="cv-m"><svg viewBox="0 0 360 400" role="img" aria-labelledby="feasm-t feasm-d"><title id="feasm-t">Experiment sample needed versus eligible households</title><desc id="feasm-d">For each of three proposed experiments, households needed per arm against the eligible pool. Design A needs about 8,600 per arm and the pool is 2,111. Design B needs about 42,000 per arm and the pool is 1,892. Design C needs about 380 per arm and the pool is 873.</desc><text class="lbl" x="8" y="18" style="font-weight:600">Design A · Category discovery</text><text class="axis" x="8" y="34">Cannot be powered</text><rect class="bar-acc grow" x="8" y="42" width="65.7" height="24" style="transition-delay:0s"/><text class="val fade" x="81.7" y="59" style="font-size:13px">~8,600 needed per arm</text><rect class="bar-tint grow" x="8" y="72" width="16.1" height="24" style="transition-delay:.2s"/><text class="val fade" x="32.1" y="89" style="font-size:13px">2,111 eligible</text><text class="lbl" x="8" y="140" style="font-weight:600">Design B · Brand incentive</text><text class="axis" x="8" y="156">Cannot be powered</text><rect class="bar-acc grow" x="8" y="164" width="321.1" height="24" style="transition-delay:0s"/><text class="val fade" x="321.1" y="181" text-anchor="end" style="fill:#FBF9F4;font-size:13px">~42,000 needed per arm</text><rect class="bar-tint grow" x="8" y="194" width="14.5" height="24" style="transition-delay:.2s"/><text class="val fade" x="30.5" y="211" style="font-size:13px">1,892 eligible</text><text class="lbl" x="8" y="262" style="font-weight:600">Design C · Cross-sell</text><text class="axis" x="8" y="278">Can be powered</text><rect class="bar-acc grow" x="8" y="286" width="2.9" height="24" style="transition-delay:0s"/><text class="val fade" x="18.9" y="303" style="font-size:13px">~380 needed per arm</text><rect class="bar-tint grow" x="8" y="316" width="6.7" height="24" style="transition-delay:.2s"/><text class="val fade" x="22.7" y="333" style="font-size:13px">873 eligible</text><text class="axis" x="8" y="394">Scale 0–45,000 households. Dark: needed per arm.</text></svg></div>
+    <figcaption><b>Question:</b> which experiments can this panel power? <b>Source:</b> repository experiment designs, sized on measured baselines. <b>Unit:</b> households. <b>Status:</b> <span class="stamp modelled">Modelled</span> <b>Caveat:</b> the 15% relative lift is a business assumption, not an estimate, and sample sizes describe what a test would need, not what it would find. The smallest lift Design A could detect with its pool is about 41% relative.
+      <details class="tbl-d table-toggle"><summary>View data as table</summary>
+        <div class="scroll" role="region" aria-label="Experiment feasibility table" tabindex="0"><table><caption>Experiment feasibility in this panel</caption><thead><tr><th scope="col">Design</th><th scope="col">Baseline</th><th class="n" scope="col">Needed per arm</th><th class="n" scope="col">Eligible pool</th><th scope="col">Powered?</th></tr></thead><tbody>
+          <tr><th scope="row">A. Category discovery via placement</th><td>8.0%</td><td class="n">about 8,600</td><td class="n">2,111</td><td>No</td></tr>
+          <tr><th scope="row">B. First-time brand adoption via incentive</th><td>1.7%</td><td class="n">about 42,000</td><td class="n">1,892</td><td>No</td></tr>
+          <tr><th scope="row">C. Complementary recommendations</th><td>63% attach rate</td><td class="n">about 380</td><td class="n">873</td><td>Yes</td></tr></tbody></table></div>
+      </details></figcaption>
+  </figure></div></div>
+  <div class="row"><div class="span">
+    <p class="hyp-ribbon"><span class="stamp proposed">Proposed</span><span class="stamp nottested">Not tested</span><strong>Experiments proposed, not run.</strong> Each recommendation below names the test that would check it.</p>
+    <div class="scroll" role="region" aria-label="Recommendations and guardrails" tabindex="0"><table>
+      <caption>What to test, the metric to watch and the guardrail</caption>
+      <thead><tr><th scope="col">Intervention</th><th scope="col">Primary measure</th><th scope="col">Guardrail</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Complementary recommendation (Design C)</th><td>Attach rate of the recommended category</td><td>Total basket value; dismissal rate</td></tr>
+        <tr><th scope="row">Category discovery (A)</th><td>First-time category purchase rate vs randomised control</td><td>Total basket value; substitute-category spend</td></tr>
+        <tr><th scope="row">Brand incentive (B), switching categories only</th><td>First-time brand purchase rate</td><td>Repeat at full price within 60 days; category margin</td></tr>
+      </tbody></table></div>
+    <p class="small muted">A brand win that does not repeat at full price, or a category win funded by a fall elsewhere in the basket, should not be reported as growth. A randomised holdout is the only route to any campaign or coupon effect size.</p>
+  </div></div>
+</section>
+
+<section class="csec" id="s" aria-labelledby="s-h">
+  <span class="no">05 · STATUS</span><h2 id="s-h">What is measured, what is not claimed</h2>
+  <div class="row"><div class="text">
+    <p><strong>Measured.</strong> Adoption, repeat, switching and co-purchase figures were computed by the repository pipeline from the dataset. I did not re-run the pipeline for this review.</p>
+    <p><strong>Modelled.</strong> Sample sizes and opportunity scores are arithmetic on measured baselines and chosen parameters.</p>
+    <p><strong>Not claimed.</strong> This is not an A/B test result, evidence that any campaign, coupon or recommendation changed behaviour, a revenue forecast, a real customer funnel or a claim about any retailer other than the one whose shoppers the data records. The repository's browsing-funnel page uses generated data and is not evidence about real behaviour; it is not shown here.</p></div>
+    <aside class="margin"><b>No browsing data</b>The dataset has no cart or browsing events, so nothing here says why a shopper did or did not buy.</aside></div>
+  <div class="row"><div class="text">
+    <details class="disclose"><summary>Limitations</summary><div class="body"><ul class="small">
+      <li>Households of one US grocer over one year; not a B2B platform and not a random sample of a market.</li>
+      <li>Brand is a manufacturer-code proxy; one manufacturer can own several brands, so brand variety is undercounted.</li>
+      <li>The headline repeat rates for each category use only adopters observed for at least 90 days (23.6% of category adopters are excluded); the Kaplan–Meier figure uses everyone.</li>
+      <li>Campaign and coupon effects are unidentified.</li>
+    </ul></div></details>
+    <p class="small"><strong>Source:</strong> 84.51° (2017). The Complete Journey, accessed via the <code>completejourney</code> data package (Boehmke and Mortimer). CC0 1.0. Data not redistributed; code MIT-licensed.<br><a class="lnk" href="https://github.com/madhvisingh265/category-brand-growth-experimentation" rel="noopener">Code, SQL, data-quality report and measured-versus-simulated ledger on GitHub →</a></p>
+  </div></div>
+</section>
+
+</div>
+</div>
+
+<div class="next">
+  <div><span class="tag">Next project</span><h2>02 · Revenue here is a frequency problem</h2><p class="muted">Cohort, cadence and revenue-decomposition analysis of a UK online retailer.</p>
+    <div class="actions"><a class="btn arrow" href="../retail-cohort-engine/">See the project</a></div>
+    <p class="small muted" style="margin-top:12px">Previous: <a href="../../index.html#work">Selected work</a></p></div>
+  <div><span class="tag">Résumé and contact</span><h2>Take the evidence with you</h2><p class="muted">A two-page résumé, plus LinkedIn and GitHub.</p>
+    <div class="actions"><a class="btn primary" href="../../assets/Madhvi_Singh_Resume.pdf" download>Résumé (PDF)</a><a class="btn" href="https://www.linkedin.com/in/madhvi-singh265/" rel="noopener">LinkedIn</a><a class="lnk" href="../../index.html#contact">All contact options</a></div></div>
+</div>
+
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p>Independent case studies use public data and public sources. They are not employer or client work. Figures are labelled Measured, Observed, Modelled, Assumption, Proposed, Simulated or Not tested.</p>
+<p><a href="https://www.linkedin.com/in/madhvi-singh265/" rel="noopener">LinkedIn</a> · <a href="https://github.com/madhvisingh265" rel="noopener">GitHub</a> · <a href="../../assets/Madhvi_Singh_Resume.pdf" download>Résumé (PDF)</a></p>
+</div></footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
