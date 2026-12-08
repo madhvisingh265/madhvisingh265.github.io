@@ -242,3 +242,15 @@ tbody th{font-weight:600}
 /* chart variants: desktop viewBox on wide screens, a 360-wide phone variant below 640px */
 .cv-m{display:none}
 @media (max-width:640px){.cv-d{display:none}.cv-m{display:block}figure.chart{padding:16px}}
+
+/* seven nav items: collapse into the menu from 1080px so the header never wraps */
+@media (min-width:821px) and (max-width:1080px){
+  .menu-btn{display:inline-flex;align-items:center}
+  .site nav{position:absolute;left:0;right:0;top:var(--hh);background:var(--paper);border-bottom:1px solid var(--ink)}
+  .js .site nav{display:none}
+  .js .site nav.open{display:block}
+  .site nav ul{flex-direction:column;align-items:stretch;padding:8px 20px 16px;gap:0}
+  .site nav a{min-height:48px;border-bottom:1px solid var(--rule);padding:0}
+  .site nav a.res{margin:12px 0 0;justify-content:center}
+  .brand small{display:none}
+}
