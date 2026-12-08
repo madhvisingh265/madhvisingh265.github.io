@@ -14,7 +14,7 @@
     var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': ariaDesc });
     [0, .25, .5, .75, 1].forEach(function (t) {
       var x = L + plot * t;
-      svg.appendChild(s('line', { x1: x, x2: x, y1: top, y2: H - 26, stroke: '#D9D2C3', 'stroke-width': 1 }));
+      svg.appendChild(s('line', { x1: x, x2: x, y1: top, y2: H - 26, class: 'gridl' }));
       svg.appendChild(s('text', { x: x, y: H - 8, 'text-anchor': t === 0 ? 'start' : t === 1 ? 'end' : 'middle', class: 'axis' }, E.fmt0.format(max * t)));
     });
     rows.forEach(function (r, i) {
@@ -22,7 +22,7 @@
       svg.appendChild(s('text', { x: 0, y: y + 22, class: 'lbl' }, r.label));
       svg.appendChild(s('rect', { x: L, y: y + 6, width: w, height: 24, class: r.kind }));
       var inside = w > plot * 0.8;
-      svg.appendChild(s('text', { x: inside ? L + w - 6 : L + w + 6, y: y + 23, class: 'val', 'text-anchor': inside ? 'end' : 'start', fill: (inside && r.kind === 'm') ? '#FBF9F4' : '#17151F', style: (inside && r.kind === 'm') ? 'fill:#FBF9F4' : '' }, E.fmt0.format(r.value)));
+      svg.appendChild(s('text', { x: inside ? L + w - 6 : L + w + 6, y: y + 23, class: 'val', 'text-anchor': inside ? 'end' : 'start', fill: '#171B2E' }, E.fmt0.format(r.value)));
     });
     container.appendChild(svg);
   }

@@ -23,6 +23,41 @@
     targets.forEach(function (el) { io.observe(el); });
   }
 
+
+  /* interactive chart controls: highlight one series (never required to read the chart) */
+  function makeSeg(name, legend, opts, onChange) {
+    var f = document.createElement('fieldset'); f.className = 'seg';
+    var lg = document.createElement('legend'); lg.textContent = legend; f.appendChild(lg);
+    opts.forEach(function (o, i) {
+      var l = document.createElement('label'), r = document.createElement('input'), sp = document.createElement('span');
+      r.type = 'radio'; r.name = name; r.value = o[0]; if (i === 0) r.checked = true; sp.textContent = o[1];
+      r.addEventListener('change', function () { onChange(o[0]); });
+      l.appendChild(r); l.appendChild(sp); f.appendChild(l);
+    });
+    return f;
+  }
+  document.querySelectorAll('figure.chart').forEach(function (fig, n) {
+    var attr = fig.querySelector('[data-g]') ? 'data-g' : (fig.querySelector('[data-a]') ? 'data-a' : null);
+    if (!attr) return;
+    var opts = attr === 'data-g' ? [['all', 'Both'], ['30', 'By 30 days'], ['90', 'By 90 days']] : [['all', 'All apps'], ['Naukri', 'Naukri'], ['Internshala', 'Internshala'], ['Unstop', 'Unstop']];
+    var ctl = document.createElement('div'); ctl.className = 'chart-ctl';
+    var t = document.createElement('span'); t.className = 't'; t.textContent = 'Highlight'; ctl.appendChild(t);
+    ctl.appendChild(makeSeg('hl' + n, 'Highlight a series in the chart', opts, function (v) {
+      fig.querySelectorAll('[' + attr + ']').forEach(function (g) { g.classList.toggle('dim', v !== 'all' && g.getAttribute(attr) !== v); });
+    }));
+    var first = fig.querySelector('.cv-d'); if (first) fig.insertBefore(ctl, first);
+  });
+
+  /* feasibility explorer: show one design at a time (all are visible without JS) */
+  var feas = document.getElementById('feas');
+  if (feas) {
+    var panels = feas.querySelectorAll('.feas-panel');
+    panels.forEach(function (p, i) { p.hidden = i !== 0; });
+    feas.querySelectorAll('input[name="feas-d"]').forEach(function (r) {
+      r.addEventListener('change', function () { panels.forEach(function (p) { p.hidden = p.getAttribute('data-design') !== r.value; }); });
+    });
+  }
+
   /* decision-path progress / active section */
   var path = document.querySelector('.path');
   if (path) {
